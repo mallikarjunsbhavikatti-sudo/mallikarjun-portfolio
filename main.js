@@ -29,7 +29,8 @@ const camera = new THREE.PerspectiveCamera(
   0.1,
   50
 );
-camera.position.set(0, 0.02, 3.35);
+const BASE_CAMERA_Z = 3.35;
+camera.position.set(0, 0.02, BASE_CAMERA_Z);
 
 const portraitGroup = new THREE.Group();
 scene.add(portraitGroup);
@@ -154,6 +155,7 @@ function buildHeroPortrait(colorImg, depthImg) {
       uIntro: { value: 0 },
       uReveal: { value: 0 },
       uPixelRatio: { value: Math.min(window.devicePixelRatio, 2) },
+      uViewportScale: { value: 1 },
     },
     vertexShader: /* glsl */ `
       attribute float aBrightness;
@@ -163,6 +165,7 @@ function buildHeroPortrait(colorImg, depthImg) {
       uniform float uIntro;
       uniform float uReveal;
       uniform float uPixelRatio;
+      uniform float uViewportScale;
 
       varying float vBrightness;
       varying float vAlpha;
@@ -190,7 +193,7 @@ function buildHeroPortrait(colorImg, depthImg) {
         vec4 mvPosition = modelViewMatrix * vec4(finalPos, 1.0);
         gl_Position = projectionMatrix * mvPosition;
 
-        float baseSize = mix(2.5, 5.2, aBrightness) * uPixelRatio;
+        float baseSize = mix(2.5, 5.2, aBrightness) * uPixelRatio * uViewportScale;
         gl_PointSize = baseSize * (1.0 / -mvPosition.z) * (1.0 - uReveal * 0.45);
 
         vBrightness = aBrightness;
@@ -273,6 +276,39 @@ function buildHeroPortrait(colorImg, depthImg) {
 
   const photoMesh = new THREE.Mesh(photoGeo, photoMaterial);
   portraitGroup.add(photoMesh);
+  updateHeroLayout();
+}
+
+function updateHeroLayout() {
+  const width = heroEl.clientWidth || window.innerWidth;
+  const height = heroEl.clientHeight || window.innerHeight;
+  const viewAspect = width / Math.max(1, height);
+
+  camera.aspect = viewAspect;
+
+  // On portrait phones (aspect < 1), pull camera back so the full subject fits horizontally
+  const halfFovRad = THREE.MathUtils.degToRad(camera.fov * 0.5);
+  let targetZ = BASE_CAMERA_Z;
+  if (viewAspect < 1.0) {
+    const targetHorizontalSpan = 2.15;
+    const neededVisibleHeight = targetHorizontalSpan / Math.max(0.35, viewAspect);
+    targetZ = Math.max(BASE_CAMERA_Z, neededVisibleHeight / (2 * Math.tan(halfFovRad)));
+  }
+
+  camera.position.z = targetZ;
+  camera.updateProjectionMatrix();
+  renderer.setSize(width, height);
+
+  if (pointsMaterial) {
+    const pixelRatio = Math.min(window.devicePixelRatio, 2);
+    pointsMaterial.uniforms.uPixelRatio.value = pixelRatio;
+    const heightScale = height / 900;
+    const depthCompensation = targetZ / BASE_CAMERA_Z;
+    pointsMaterial.uniforms.uViewportScale.value = Math.max(
+      0.8,
+      Math.min(3.5, heightScale * depthCompensation)
+    );
+  }
 }
 
 async function init() {
@@ -321,14 +357,8 @@ window.addEventListener('scroll', () => {
   navbar.classList.toggle('visible', window.scrollY > threshold);
 });
 
-window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  if (pointsMaterial) {
-    pointsMaterial.uniforms.uPixelRatio.value = Math.min(window.devicePixelRatio, 2);
-  }
-});
+window.addEventListener('resize', updateHeroLayout);
+updateHeroLayout();
 
 const clock = new THREE.Clock();
 function animate() {

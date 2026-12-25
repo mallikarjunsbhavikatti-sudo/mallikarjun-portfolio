@@ -296,6 +296,7 @@ body {
   align-items: center;
   gap: 9px;
   padding: 10px 22px;
+  white-space: nowrap;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   background: rgba(14, 10, 12, 0.56);
@@ -702,5 +703,216 @@ body {
 
   .reveal-btn {
     bottom: 12%;
+  }
+}
+
+/* ================= PHONE (PORTRAIT & SMALL SCREENS) ================= */
+@media (max-width: 640px) {
+  .navbar {
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    padding: 12px 16px;
+  }
+
+  .nav-brand {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    letter-spacing: 0.03em;
+  }
+
+  .hero {
+    height: 100svh;
+    min-height: 540px;
+  }
+
+  .backdrop-text {
+    top: 44%;
+    font-size: clamp(54px, 14.5vw, 92px);
+  }
+
+  .reveal-btn {
+    bottom: 13%;
+    padding: 9px 18px;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+  }
+
+  .scroll-cue {
+    bottom: 16px;
+  }
+
+  .container {
+    width: min(1140px, 92vw);
+  }
+
+  .about-card,
+  .skill-card,
+  .project-card {
+    padding: 22px;
+  }
+
+  .contact-actions {
+    width: 100%;
+  }
+
+  .cta-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* ================= LANDSCAPE PHONE / SHORT VIEWPORTS ================= */
+@media (max-height: 560px) {
+  .hero {
+    height: 100svh;
+    min-height: 360px;
+  }
+
+  .reveal-btn {
+    bottom: 18%;
+  }
+
+  .scroll-cue {
+    bottom: 10px;
+  }
+}
+
+/* ================= LARGE DESKTOP & 1080p/1440p TV ================= */
+@media (min-width: 1600px) {
+  .container {
+    width: min(1440px, 86vw);
+  }
+
+  .backdrop-text {
+    font-size: clamp(220px, 16.5vw, 340px);
+  }
+
+  .section-header h2 {
+    font-size: clamp(36px, 3vw, 52px);
+  }
+
+  .about-lead {
+    font-size: clamp(20px, 1.6vw, 26px);
+  }
+
+  .about-body,
+  .skill-card p,
+  .project-card p,
+  .exp-item p,
+  .contact-card p {
+    font-size: 16px;
+  }
+
+  .skill-card h3,
+  .project-card h3,
+  .stat-value {
+    font-size: 22px;
+  }
+}
+
+/* ================= 4K TV & ULTRAWIDE SCREENS ================= */
+@media (min-width: 2400px) {
+  .container {
+    width: min(2200px, 84vw);
+  }
+
+  .navbar {
+    padding: 22px clamp(40px, 5vw, 96px);
+  }
+
+  .nav-brand {
+    font-size: 18px;
+  }
+
+  .nav-links {
+    gap: 40px;
+  }
+
+  .nav-links a {
+    font-size: 17px;
+  }
+
+  .backdrop-text {
+    font-size: clamp(260px, 16.5vw, 520px);
+  }
+
+  .reveal-btn {
+    padding: 14px 32px;
+    font-size: 16px;
+    gap: 12px;
+  }
+
+  .reveal-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .scroll-cue {
+    bottom: 32px;
+    font-size: 14px;
+  }
+
+  .scroll-line {
+    height: 30px;
+  }
+
+  .section-tag {
+    font-size: 15px;
+  }
+
+  .section-header h2 {
+    font-size: clamp(44px, 3vw, 64px);
+  }
+
+  .about-card,
+  .skill-card,
+  .project-card {
+    padding: 40px;
+  }
+
+  .about-lead {
+    font-size: clamp(24px, 1.8vw, 32px);
+  }
+
+  .about-body,
+  .skill-card p,
+  .project-card p,
+  .exp-item p,
+  .contact-card p {
+    font-size: 19px;
+  }
+
+  .skill-card h3,
+  .project-card h3,
+  .stat-value {
+    font-size: 26px;
+  }
+
+  .exp-item h4 {
+    font-size: 20px;
+  }
+
+  .pill-list li {
+    font-size: 15px;
+    padding: 7px 14px;
+  }
+
+  .cta-btn {
+    padding: 16px 32px;
+    font-size: 17px;
+  }
+
+  .footer {
+    font-size: 16px;
   }
 }
