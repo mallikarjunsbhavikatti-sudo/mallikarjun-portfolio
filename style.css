@@ -805,20 +805,56 @@ body {
     min-height: 540px;
   }
 
+  .hero-bottom {
+    bottom: 26px;
+    gap: 12px;
+  }
+
+  .hero-contact-actions {
+    gap: 10px;
+  }
+
+  .hero-contact-btn {
+    padding: 9px 18px;
+    font-size: 14px;
+    gap: 8px;
+  }
+
+  .hero-contact-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
   .backdrop-text {
     top: 44%;
     font-size: clamp(54px, 14.5vw, 92px);
   }
 
+  .hero-bottom {
+    bottom: 14px;
+    gap: 8px;
+    width: 92vw;
+  }
+
   .reveal-btn {
-    bottom: 13%;
     padding: 9px 18px;
     font-size: 11px;
     letter-spacing: 0.16em;
   }
 
-  .scroll-cue {
-    bottom: 16px;
+  .scroll-line {
+    height: 12px;
+  }
+
+  .hero-contact-actions {
+    gap: 6px;
+    width: 100%;
+  }
+
+  .hero-contact-btn {
+    padding: 6px 10px;
+    font-size: 11px;
+    gap: 5px;
   }
 
   .container {
@@ -848,12 +884,29 @@ body {
     min-height: 360px;
   }
 
+  .hero-bottom {
+    bottom: 10px;
+    gap: 6px;
+    width: 94vw;
+  }
+
   .reveal-btn {
-    bottom: 18%;
+    padding: 7px 16px;
+    font-size: 11px;
   }
 
   .scroll-cue {
-    bottom: 10px;
+    gap: 3px;
+    font-size: 9px;
+  }
+
+  .scroll-line {
+    height: 10px;
+  }
+
+  .hero-contact-btn {
+    padding: 5px 10px;
+    font-size: 11px;
   }
 }
 
@@ -861,6 +914,26 @@ body {
 @media (min-width: 1600px) {
   .container {
     width: min(1440px, 86vw);
+  }
+
+  .hero-bottom {
+    bottom: 26px;
+    gap: 12px;
+  }
+
+  .hero-contact-actions {
+    gap: 10px;
+  }
+
+  .hero-contact-btn {
+    padding: 9px 18px;
+    font-size: 14px;
+    gap: 8px;
+  }
+
+  .hero-contact-btn svg {
+    width: 16px;
+    height: 16px;
   }
 
   .backdrop-text {
@@ -912,8 +985,33 @@ body {
     font-size: 17px;
   }
 
+  .hero-bottom {
+    bottom: 26px;
+    gap: 12px;
+  }
+
+  .hero-contact-actions {
+    gap: 10px;
+  }
+
+  .hero-contact-btn {
+    padding: 9px 18px;
+    font-size: 14px;
+    gap: 8px;
+  }
+
+  .hero-contact-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
   .backdrop-text {
     font-size: clamp(260px, 16.5vw, 520px);
+  }
+
+  .hero-bottom {
+    bottom: 38px;
+    gap: 16px;
   }
 
   .reveal-btn {
@@ -928,12 +1026,27 @@ body {
   }
 
   .scroll-cue {
-    bottom: 32px;
     font-size: 14px;
+    gap: 6px;
   }
 
   .scroll-line {
-    height: 30px;
+    height: 26px;
+  }
+
+  .hero-contact-actions {
+    gap: 14px;
+  }
+
+  .hero-contact-btn {
+    padding: 12px 24px;
+    font-size: 17px;
+    gap: 10px;
+  }
+
+  .hero-contact-btn svg {
+    width: 20px;
+    height: 20px;
   }
 
   .section-tag {
