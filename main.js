@@ -44,6 +44,7 @@ let introActive = false;
 
 let pointsMaterial = null;
 let photoMaterial = null;
+let portraitPlaneWidth = 2.85;
 
 function setPreloader(pct) {
   const clamped = Math.max(0, Math.min(100, Math.round(pct)));
@@ -83,6 +84,7 @@ function buildHeroPortrait(colorImg, depthImg) {
 
   const planeHeight = 2.12;
   const planeWidth = planeHeight * aspect;
+  portraitPlaneWidth = planeWidth;
   const depthScale = 0.36;
 
   const getLum = (ix, iy) => {
@@ -286,13 +288,16 @@ function updateHeroLayout() {
 
   camera.aspect = viewAspect;
 
-  // On portrait phones (aspect < 1), pull camera back so the full subject fits horizontally
+  // On portrait phones (aspect < 1), pull camera back so the entire PNG portrait fits horizontally
   const halfFovRad = THREE.MathUtils.degToRad(camera.fov * 0.5);
   let targetZ = BASE_CAMERA_Z;
   if (viewAspect < 1.0) {
-    const targetHorizontalSpan = 2.15;
+    const targetHorizontalSpan = portraitPlaneWidth * 1.04;
     const neededVisibleHeight = targetHorizontalSpan / Math.max(0.35, viewAspect);
     targetZ = Math.max(BASE_CAMERA_Z, neededVisibleHeight / (2 * Math.tan(halfFovRad)));
+    portraitGroup.position.y = 0.08;
+  } else {
+    portraitGroup.position.y = 0;
   }
 
   camera.position.z = targetZ;
