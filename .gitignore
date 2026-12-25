@@ -1,0 +1,15 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Python / Temporary
+__pycache__/
+*.pyc
+*.zip
+
+# Unused raw/intermediate assets
+assets/portrait.jpg
+assets/depth.png
+assets/portrait_3d.glb
+generate_3d_model.py

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mallikarjun S — Sales Operations &amp; Digital Marketing Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Circular Preloader (matches reel) -->
+  <div id="preloader" class="preloader" aria-label="Loading portfolio">
+    <div class="preloader-ring">
+      <svg viewBox="0 0 120 120" class="ring-svg">
+        <circle class="ring-track" cx="60" cy="60" r="52" />
+        <circle id="ring-progress" class="ring-progress" cx="60" cy="60" r="52" />
+      </svg>
+      <span id="preloader-count" class="preloader-count">000</span>
+    </div>
+  </div>
+
+  <!-- Sticky Nav (fades in on scroll) -->
+  <nav id="navbar" class="navbar">
+    <a href="#hero" class="nav-brand">
+      <span class="nav-dot"></span>
+      <span>MALLIKARJUN S</span>
+    </a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Full-Screen Interactive 3D Hero Section -->
+  <section id="hero" class="hero">
+    <div class="hero-ambient"></div>
+    <div class="hero-scanline"></div>
+
+    <!-- Giant Backdrop Display Text -->
+    <div id="backdrop-text" class="backdrop-text" aria-hidden="true">MALLIKARJUN</div>
+
+    <!-- Three.js 3D Point-Cloud + Portrait Canvas -->
+    <canvas id="hero-canvas"></canvas>
+
+    <!-- Bottom Gradient Vignette -->
+    <div class="hero-vignette"></div>
+
+    <!-- One-Click Reveal / Back to Dots Pill Button -->
+    <button id="reveal-btn" class="reveal-btn" type="button" aria-pressed="false">
+      <span class="reveal-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z" />
+          <circle cx="12" cy="12" r="2.8" />
+        </svg>
+      </span>
+      <span id="reveal-label" class="reveal-label">REVEAL</span>
+    </button>
+
+    <!-- Scroll Indicator -->
+    <a href="#about" class="scroll-cue" aria-label="Scroll to portfolio sections">
+      <span>SCROLL</span>
+      <span class="scroll-line"></span>
+    </a>
+  </section>
+
+  <!-- Portfolio Sections Below Hero -->
+  <main class="portfolio-main">
+    <!-- About Section -->
+    <section id="about" class="section container">
+      <div class="section-header">
+        <span class="section-tag">01 / PROFESSIONAL SUMMARY</span>
+        <h2>Sales Operations &amp; Digital Marketing.</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-card glass-card">
+          <p class="about-lead">
+            I’m <strong>Mallikarjun S</strong>, a detail-oriented <strong>B.Com graduate</strong> based in
+            <span class="accent-text">Bengaluru, Karnataka</span> with cross-functional experience across Sales Operations, Business Operations, and Digital Marketing.
+          </p>
+          <p class="about-body">
+            Skilled in optimizing backend sales processes, executing strategic digital marketing initiatives, driving customer acquisition, and enhancing brand visibility. A strong communicator and strategic problem-solver adept at cross-team collaboration and driving operational efficiency in fast-paced corporate environments—seeking an Associate role in an MNC across Sales Operations, Business Operations, or Marketing.
+          </p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card glass-card">
+            <span class="stat-value">Sales &amp; Business Ops</span>
+            <span class="stat-label">Backend Pipeline &amp; Process Optimization</span>
+          </div>
+          <div class="stat-card glass-card">
+            <span class="stat-value">Digital Marketing</span>
+            <span class="stat-label">Campaign Execution &amp; Brand Growth</span>
+          </div>
+          <div class="stat-card glass-card">
+            <span class="stat-value">Google Certified</span>
+            <span class="stat-label">Digital Marketing • B.Com Graduate</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section container">
+      <div class="section-header">
+        <span class="section-tag">02 / CORE COMPETENCIES &amp; SKILLS</span>
+        <h2>Capabilities &amp; Strengths</h2>
+      </div>
+      <div class="skills-grid">
+        <article class="skill-card glass-card">
+          <div class="skill-icon">01</div>
+          <h3>Operations &amp; Sales Support</h3>
+          <p>Streamlining backend sales workflows, maintaining pipeline accuracy, and supporting customer acquisition.</p>
+          <ul class="pill-list">
+            <li>Sales Operations</li>
+            <li>Business Operations</li>
+            <li>Process Optimization</li>
+            <li>Pipeline &amp; Backend Support</li>
+            <li>Customer Acquisition</li>
+          </ul>
+        </article>
+        <article class="skill-card glass-card">
+          <div class="skill-icon">02</div>
+          <h3>Marketing &amp; Brand Strategy</h3>
+          <p>Planning and executing digital campaigns, brand development, and promotional visual content.</p>
+          <ul class="pill-list">
+            <li>Digital Marketing</li>
+            <li>Campaign Execution</li>
+            <li>Brand Development</li>
+            <li>Marketing Strategy</li>
+            <li>Content Creation</li>
+            <li>Graphic Design</li>
+          </ul>
+        </article>
+        <article class="skill-card glass-card">
+          <div class="skill-icon">03</div>
+          <h3>Professional Strengths</h3>
+          <p>Cross-team alignment and structured problem-solving in fast-paced corporate environments.</p>
+          <ul class="pill-list">
+            <li>Strategic Thinking</li>
+            <li>Problem Solving</li>
+            <li>Cross-Functional Collaboration</li>
+            <li>Adaptability</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section container">
+      <div class="section-header">
+        <span class="section-tag">03 / PROFESSIONAL EXPERIENCE</span>
+        <h2>Work History</h2>
+      </div>
+      <article class="experience-card glass-card">
+        <div class="exp-header">
+          <div>
+            <h3>Sales Operations &amp; Marketing Executive</h3>
+            <p class="exp-company">Airprax Pneumatics LLP &nbsp;•&nbsp; Bengaluru, Karnataka</p>
+          </div>
+          <span class="exp-dates">October 2024 – April 2026</span>
+        </div>
+        <div class="exp-highlights">
+          <div class="exp-item">
+            <h4>Sales Operations Support</h4>
+            <p>Directed backend sales operations and supported daily pipeline activities to maintain seamless cross-functional workflows and data accuracy.</p>
+          </div>
+          <div class="exp-item">
+            <h4>Process Coordination</h4>
+            <p>Collaborated with internal units and cross-functional teams to streamline business processes, optimize task handling, and accelerate deal closure cycles.</p>
+          </div>
+          <div class="exp-item">
+            <h4>Client &amp; Account Support</h4>
+            <p>Assisted key customer-facing activities, serving as an operational liaison to improve client retention and onboarding efficiency.</p>
+          </div>
+          <div class="exp-item">
+            <h4>Marketing &amp; Brand Development</h4>
+            <p>Contributed to the design and rollout of strategic marketing campaigns, increasing corporate reach and brand recognition across target demographics.</p>
+          </div>
+          <div class="exp-item">
+            <h4>Digital Strategy &amp; Acquisition</h4>
+            <p>Executed end-to-end digital marketing initiatives focused on expanding online channels, acquiring new prospects, and boosting digital conversion rates.</p>
+          </div>
+          <div class="exp-item">
+            <h4>Creative Content &amp; Design</h4>
+            <p>Leveraged graphic design and content generation skills to develop marketing collateral and digital promotional materials.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Education & Certifications Section -->
+    <section id="education" class="section container">
+      <div class="section-header">
+        <span class="section-tag">04 / EDUCATION &amp; CERTIFICATIONS</span>
+        <h2>Academic Background</h2>
+      </div>
+      <div class="projects-grid">
+        <article class="project-card glass-card">
+          <div class="project-top">
+            <span class="project-badge">DEGREE</span>
+            <span class="project-year">2021 – 2024</span>
+          </div>
+          <h3>Bachelor of Commerce (B.Com)</h3>
+          <p>SJM Main College, Chandravalli, Chitradurga</p>
+        </article>
+
+        <article class="project-card glass-card">
+          <div class="project-top">
+            <span class="project-badge">PRE-UNIVERSITY</span>
+            <span class="project-year">2019 – 2021</span>
+          </div>
+          <h3>Pre-University Course (PUC) – Commerce</h3>
+          <p>SRS PU College, Chitradurga</p>
+        </article>
+
+        <article class="project-card glass-card">
+          <div class="project-top">
+            <span class="project-badge">CERTIFICATION</span>
+            <span class="project-year">2021</span>
+          </div>
+          <h3>Google Digital Marketing Certification</h3>
+          <p>Google — Digital Marketing &amp; Strategy Training</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section container contact-section">
+      <div class="contact-card glass-card">
+        <span class="section-tag">05 / CONTACT</span>
+        <h2>Let’s Connect</h2>
+        <p>
+          Open to Associate roles in MNCs across Sales Operations, Business Operations, and Digital Marketing. Based in Bengaluru, Karnataka.
+        </p>
+        <div class="contact-actions">
+          <a href="mailto:mallikarjuns621@gmail.com" class="cta-btn primary">mallikarjuns621@gmail.com</a>
+          <a href="tel:+917795271577" class="cta-btn secondary">+91 7795271577</a>
+          <a href="https://www.linkedin.com/in/mallikarjun-s" target="_blank" rel="noopener noreferrer" class="cta-btn secondary">LinkedIn Profile ↗</a>
+          <a href="#hero" class="cta-btn secondary">Back to 3D Hero ↑</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span>© 2026 Mallikarjun S</span>
+    <span>Bengaluru, Karnataka</span>
+  </footer>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
