@@ -288,24 +288,23 @@ body {
 /* Bottom Hero Controls Stack */
 .hero-bottom {
   position: absolute;
-  bottom: 18px;
+  bottom: clamp(12px, 2.2vh, 40px);
   left: 50%;
   transform: translateX(-50%);
   z-index: 5;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  width: max-content;
-  max-width: 92vw;
+  gap: clamp(6px, 1vh, 16px);
+  width: min(94vw, 1400px);
 }
 
 /* One-Click Reveal Pill Button */
 .reveal-btn {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  padding: 10px 22px;
+  gap: clamp(7px, 0.6vw, 12px);
+  padding: clamp(8px, 0.8vw, 16px) clamp(16px, 1.8vw, 36px);
   white-space: nowrap;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -314,7 +313,7 @@ body {
   -webkit-backdrop-filter: blur(16px);
   color: #f5f3f4;
   font-family: "Space Grotesk", sans-serif;
-  font-size: 12px;
+  font-size: clamp(11px, 0.75vw, 16px);
   font-weight: 600;
   letter-spacing: 0.2em;
   cursor: pointer;
@@ -344,8 +343,8 @@ body {
 }
 
 .reveal-icon {
-  width: 16px;
-  height: 16px;
+  width: clamp(14px, 1vw, 22px);
+  height: clamp(14px, 1vw, 22px);
   display: inline-flex;
   color: #ff6b4a;
 }
@@ -358,10 +357,10 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: clamp(4px, 0.4vh, 7px);
   text-decoration: none;
   color: rgba(255, 255, 255, 0.45);
-  font-size: 10px;
+  font-size: clamp(9px, 0.65vw, 14px);
   letter-spacing: 0.22em;
   transition: color 0.2s;
 }
@@ -372,7 +371,7 @@ body {
 
 .scroll-line {
   width: 1px;
-  height: 16px;
+  height: clamp(12px, 1.4vh, 28px);
   background: linear-gradient(to bottom, rgba(255, 71, 38, 0.85), transparent);
 }
 
@@ -381,14 +380,15 @@ body {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
+  gap: clamp(6px, 0.7vw, 14px);
 }
 
 .hero-contact-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 7px 14px;
+  gap: clamp(5px, 0.5vw, 10px);
+  padding: clamp(6px, 0.6vw, 12px) clamp(10px, 1.1vw, 24px);
+  white-space: nowrap;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(14, 10, 12, 0.56);
@@ -397,7 +397,7 @@ body {
   color: rgba(245, 243, 244, 0.88);
   text-decoration: none;
   font-family: "Inter", sans-serif;
-  font-size: 12px;
+  font-size: clamp(11px, 0.78vw, 17px);
   font-weight: 500;
   letter-spacing: 0.02em;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.38);
@@ -410,8 +410,8 @@ body {
 }
 
 .hero-contact-btn svg {
-  width: 14px;
-  height: 14px;
+  width: clamp(12px, 0.9vw, 20px);
+  height: clamp(12px, 0.9vw, 20px);
   color: #ff6b4a;
   flex-shrink: 0;
   transition: color 0.25s ease;
@@ -714,9 +714,9 @@ body {
 
 .cta-btn {
   text-decoration: none;
-  padding: 12px 24px;
+  padding: clamp(11px, 0.9vw, 17px) clamp(20px, 1.8vw, 34px);
   border-radius: 999px;
-  font-size: 14px;
+  font-size: clamp(13px, 0.9vw, 17px);
   font-weight: 600;
   transition: transform 0.2s, box-shadow 0.25s, background 0.25s;
 }
