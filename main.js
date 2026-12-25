@@ -292,10 +292,10 @@ function updateHeroLayout() {
   const halfFovRad = THREE.MathUtils.degToRad(camera.fov * 0.5);
   let targetZ = BASE_CAMERA_Z;
   if (viewAspect < 1.0) {
-    const targetHorizontalSpan = portraitPlaneWidth * 1.04;
+    const targetHorizontalSpan = portraitPlaneWidth * 1.08;
     const neededVisibleHeight = targetHorizontalSpan / Math.max(0.35, viewAspect);
     targetZ = Math.max(BASE_CAMERA_Z, neededVisibleHeight / (2 * Math.tan(halfFovRad)));
-    portraitGroup.position.y = 0.08;
+    portraitGroup.position.y = 0.12;
   } else {
     portraitGroup.position.y = 0;
   }
